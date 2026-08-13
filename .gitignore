@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+dist/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.docx-review/
+

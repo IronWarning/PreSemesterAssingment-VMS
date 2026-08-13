@@ -1,0 +1,11 @@
+{
+  "name": "vms-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node --watch server.js", "start": "node server.js", "seed": "node database/seed.js" },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}
