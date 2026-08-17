@@ -1,82 +1,86 @@
 # Volunteer Management System
 
-This project is the administrative portion of a Volunteer Management System created for the CIS 4327 Pre-Semester Assignment. It provides a starting point for managing volunteers and volunteer opportunities.
+This project implements the administrative volunteer and opportunity use cases for the CIS 4327 Pre-Semester Team Project Assignment.
 
-## Technology Stack
+## Architecture Decision
 
-- React and Vite
-- JavaScript
-- Node.js and Express.js
-- SQLite
-- React Router
-- Express Session
-- bcrypt
+The team selected a frontend-only JavaScript implementation for this assignment demonstration:
 
-## Project Structure
+- React and Vite provide the user interface.
+- Browser `localStorage` persists volunteers, opportunities, and their matches between page refreshes.
+- Browser `sessionStorage` represents the administrator's login session and is cleared when the browser session ends.
+- The administrator login is simulated for demonstration purposes.
 
-```text
-client/    React frontend
-server/    Express API and SQLite database
-docs/      Project documentation
-```
-
-## Requirements
-
-- Node.js 22.13 or newer
-- npm
+This design is intentionally limited to a classroom demonstration. It must not be used for real volunteer records, passwords, Social Security information, or other sensitive data.
 
 ## Setup
 
-Run these commands from the project root:
+Requirements: a current version of Node.js and npm.
+
+From the project root:
 
 ```bash
-npm install
 npm run install:all
-npm run seed
 npm run dev
 ```
 
-Open the application at `http://localhost:5173`.
+Open `http://localhost:5173`.
 
-The Express API runs at `http://localhost:3001`.
+To verify a production build:
 
-## Development Login
+```bash
+npm test
+npm run build
+npm start
+```
+
+## Demo Login
 
 ```text
 Username: admin
 Password: admin123
 ```
 
-This account is for development and demonstration only.
+## Implemented Features
 
-## Current Features
+- Administrator login, logout, session handling, and protected pages
+- Administrator dashboard with links to both management areas
+- Volunteer list with the required default and approval-status filters
+- Volunteer search by name, username, or email
+- Add and edit volunteer forms containing all profile fields from the assignment
+- Required-field, email, username-uniqueness, and approval-status validation
+- Opportunity list and keyword search
+- Most Recent (60 days), By Center, and All opportunity filters
+- Add, edit, and delete opportunity workflows with validation and confirmation
+- Volunteer-to-opportunity and opportunity-to-volunteer match views
+- Clear empty, validation, success, and invalid-login messages
+- Cancel behavior that discards unsaved form changes
+- Demo-data reset for repeatable presentations
+- Responsive layout for desktop and smaller screens
 
-- Administrator login and logout
-- Session-protected pages and API routes
-- Administrator dashboard
-- Volunteer list, search, and approval-status filters
-- Opportunity list
-- Seeded development data
+## Opportunity Field Assumption
 
-## Available Commands
+The assignment does not specify the complete opportunity record. The team uses name, description, center, location, start date, end date, skills needed, number of volunteers needed, status, and creation date.
 
-```bash
-npm run install:all  # Install client and server dependencies
-npm run seed         # Reset and seed the local database
-npm run dev          # Start the frontend and backend
-npm run build        # Build the React frontend
-npm start            # Start only the Express server
+## Suggested Demonstration
+
+1. Attempt an incorrect login, then log in with the demo credentials.
+2. Open Volunteers and demonstrate search and several approval filters.
+3. Add a volunteer, attempt invalid input, save valid input, then edit the record.
+4. View a seeded volunteer's opportunity matches.
+5. Open Opportunities and demonstrate keyword, recent, and center filtering.
+6. Add and edit an opportunity, cancel an edit, and delete a record with confirmation.
+7. View a seeded opportunity's volunteer matches.
+8. Log out and confirm protected pages return to login.
+
+Use **Reset Demo Data** on the dashboard to restore the original records.
+
+## Project Structure
+
+```text
+client/                 React application
+client/src/data/        Browser storage, validation, and demo data
+client/src/components/  Shared dialogs and forms
+client/src/pages/       Login, dashboard, volunteer, and opportunity pages
+docs/                   Requirements decisions
 ```
-
-## Planned Features
-
-- Add and edit volunteers
-- Add, edit, and delete opportunities
-- Opportunity search and filters
-- Volunteer and opportunity match views
-- Automated testing
-
-## Project Notes
-
-- Generated SQLite database files, `node_modules`, `.env` files, and build output should not be committed.
-- The opportunity schema is a starter model because the assignment does not provide a complete list of opportunity fields.
