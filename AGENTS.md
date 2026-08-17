@@ -1,11 +1,10 @@
 # Contributor Instructions
 
 - The frontend is React + Vite in `/client`.
-- The backend is Node.js + Express in `/server`.
-- SQLite is the database. React communicates with Node through `/api`; React must never access SQLite directly.
+- This assignment demo is intentionally frontend-only. Do not add a backend unless the team changes that decision.
+- Browser `localStorage` contains demo volunteers, opportunities, and matches. `sessionStorage` represents the administrator session.
 - Use JavaScript only. Do not convert this project to TypeScript.
-- Validate important data on the backend, even when the frontend also validates it.
+- Keep validation in the shared browser data module as well as the forms.
 - Prefer simple, readable solutions appropriate for a student team.
 - Do not modify unrelated features or introduce unnecessary libraries/infrastructure.
 - Read the assignment requirements and `README.md` before implementing assignment features.
-
